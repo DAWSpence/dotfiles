@@ -96,9 +96,10 @@ bind '"\e[C": forward-char'
 bind '"\e[D": backward-char'
 
 
-if echo ${BASH_VERSION%%[0-9.]*} > 4; then
+if [[ ${BASH_VERSION%%[0-9.]*} -gt 4 ]] then
   PROMPT_DIRTRIM=2
 fi
+
 
 
 
