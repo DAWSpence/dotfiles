@@ -1,11 +1,12 @@
+#directories that I want only:
+# !/dot_config/
+# !/dot_vim/
+# !/dot_zshenv/
+
+
+
+#stuff to exclude
 **/nvim/lua/custom/*
 **/.git/*
-tt.*
-.tests
-doc/tags
-debug
-.repro
-foo.*
-*.log
-data
 **/dot_vim/plugged/*
+**/dot_config/tmux/plugins/*
