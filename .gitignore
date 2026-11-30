@@ -8,4 +8,9 @@ debug
 foo.*
 *.log
 data
+
+#vim ignore
 **/.vim/plugged/*
+**/.vim/.netrwist
+**/.vim/sessions/*
+**/.vim/temp/*
