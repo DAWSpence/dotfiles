@@ -58,8 +58,11 @@ unset MAILCHECK
 set -o vi
 set -o noclobber
 
+# Prepend cd to directory names automatically
 shopt -s autocd 2> /dev/null
+# Correct spelling errors during tab-completion
 shopt -s dirspell 2> /dev/null
+# Correct spelling errors in arguments supplied to cd
 shopt -s cdspell 2> /dev/null
 
 # This allows you to bookmark your favorite places across the file system
@@ -73,6 +76,7 @@ shopt -s hostcomplete            >/dev/null 2>&1
 shopt -u mailwarn                >/dev/null 2>&1
 
 shopt -s histappend
+shopt -s checkwinsize
 shopt -s globstar
 
 
@@ -87,19 +91,9 @@ fi
 
 
 
-
-# Enable incremental history search with up/down arrows (also Readline goodness)
-# Learn more about this here: http://codeinthehole.com/writing/the-most-important-command-line-tip-incremental-history-searching-with-inputrc/
-bind '"\e[A": history-search-backward'
-bind '"\e[B": history-search-forward'
-bind '"\e[C": forward-char'
-bind '"\e[D": backward-char'
-
-
 if [[ ${BASH_VERSION%%[0-9.]*} -gt 4 ]] then
   PROMPT_DIRTRIM=2
 fi
-
 
 
 
@@ -155,13 +149,12 @@ export HISTIGNORE="&:[ ]*:exit:ls:bg:fg:history:clear"
 # Use standard ISO 8601 timestamp
 # %F equivalent to %Y-%m-%d
 # %T equivalent to %H:%M:%S (24-hours format)
-HISTTIMEFORMAT='%F %T '
+HISTTIMEFORMAT='%F %T'
 
 
 
 
 paths=(
-  $PATH
   $HOME/bin
   $HOME/.local/bin
   $XDG_CONFIG_HOME
@@ -172,7 +165,7 @@ paths=(
   /usr/local/sbin
 )
 
-for paths in "${paths[@]}":; do
+for paths in "${paths[@]}"; do
   PATH="$PATH:$paths"
 done
 
@@ -180,21 +173,18 @@ export PATH
 
 
 
-#======================================================================
-#sourcing 
-#======================================================================
-#note: use sheldon
-
 # eval "$(sheldon --quiet source)"
+# source $XDG_CONFIG_HOME/tmux/tmux.conf
 
+#======================================================================
+#custom sourcing 
+#======================================================================
 # #scripts
+
 source $BASH_CONFIG_DIR/scripts/functions.sh
 source $BASH_CONFIG_DIR/scripts/git-prompt.sh
 
-# #addtional sources
-# source $XDG_CONFIG_HOME/tmux/tmux.conf
-
 # #aliases
-# source $BASH_CONFIG_DIR/aliases/system.sh
-# source $BASH_CONFIG_DIR/aliases/docker.sh
-# source $BASH_CONFIG_DIR/aliases/nvim.sh
+source $BASH_CONFIG_DIR/aliases/system.sh
+source $BASH_CONFIG_DIR/aliases/docker.sh
+source $BASH_CONFIG_DIR/aliases/nvim.sh
