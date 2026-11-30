@@ -1,7 +1,46 @@
 "init"
-let mapleader = "\<Space>" 
-let maplocalleader = ","
+let mapleader = "\<Space>"
+let maplocalleader = '\'
 set runtimepath+=$HOME/.vim
+let g:vimruntime = expand("$HOME/.vim")
+let g:sessiondir = expand("~/.vim/sessions")
+
+if !isdirectory(g:sessiondir)
+  call mkdir(g:sessiondir, 'p')
+endif
+
+
+
+"global functions for resizing frames, consistency"
+function! g:Vsize(mag)
+
+  let l:amount = 2
+
+  if a:mag > 0
+    execute "silent vertical resize +" . amount
+  else
+    execute "silent vertical resize -" . amount
+  endif
+
+endfunction
+
+
+
+
+
+function! g:Hsize(mag)
+
+  let l:amount = 5
+
+  if a:mag > 0
+    execute "silent resize +" . amount
+  else
+    execute "silent resize -" . amount
+  endif
+
+endfunction
+
+
 
 
 
@@ -42,16 +81,12 @@ endif
 "Plugin install"
 call plug#begin('~/.vim/plugged')
 
-  "ui"
-  Plug 'morhetz/gruvbox'
-  Plug 'vim-airline/vim-airline' 
+  Plug 'vim-airline/vim-airline'
   Plug 'vim-airline/vim-airline-themes'
-
-  "util"
+  Plug 'wesQ3/vim-windowswap'
   Plug 'tpope/vim-commentary'
-  Plug 'mg979/vim-visual-multi', {'branch': 'master'}
-  Plug 'tpope/vim-surround'
-  Plug 'bkad/CamelCaseMotion'
+  Plug 'machakann/vim-sandwich'
+  Plug 'chaoren/vim-wordmotion'
   Plug 'machakann/vim-highlightedyank'
   Plug 'wellle/targets.vim'
   Plug 'vim-scripts/AutoComplPop'
@@ -59,52 +94,28 @@ call plug#begin('~/.vim/plugged')
   Plug 'AndrewRadev/splitjoin.vim'
   Plug 'jiangmiao/auto-pairs'
   Plug 'suy/vim-context-commentstring'
+  Plug 'haya14busa/is.vim'
+  Plug 'terryma/vim-expand-region'
   Plug 'voldikss/vim-floaterm'
-  Plug 'unblevable/quick-scope'
-  Plug 'justinmk/vim-sneak'
 
-
-  
-
-
-  "configure these"
-  Plug 'scrooloose/nerdtree' | 
+  Plug 'scrooloose/nerdtree' |
    \ Plug 'Xuyuanp/nerdtree-git-plugin' |
    \ Plug 'philrunninger/nerdtree-visual-selection'
 
-  " if has('nvim') || has('patch-8.0.902')
-  "   Plug 'mhinz/vim-signify'
-  " else
-  "   Plug 'mhinz/vim-signify', { 'tag': 'legacy' }
-  " endif
-  "
-  " Plug 'tpope/vim-fugitive'
-
-  "needs configing"
   Plug 'godlygeek/tabular'
   Plug 'kshenoy/vim-signature'
-
-  " Plug 'ctrlpvim/ctrlp.vim'
-  " Plug 'mhinz/vim-grepper'
-  " Plug 'honza/vim-snippets'
-  " Plug 'tommcdo/vim-exchange'
-  "
-  "lsp and completion"
-
-  "which one?"
-  " Plug 'dense-analysis/ale'
-  " Plug 'prabirshrestha/vim-lsp'
-
-  "Languages and files"
-
-
-  "misc"
-
-
-
+  Plug 'ctrlpvim/ctrlp.vim'
+  Plug 'tommcdo/vim-exchange'
+  Plug 'tpope/vim-repeat'
+  Plug 'mg979/vim-visual-multi', {'branch': 'master'}
+  Plug 'ConradIrwin/vim-bracketed-paste'
+  Plug 'pprovost/vim-ps1'
+  Plug 'tpope/vim-git'
+  Plug 'stephpy/vim-yaml'
+  Plug 'cespare/vim-toml', { 'branch': 'main' }
+  Plug 'elzr/vim-json'
 
 call plug#end()
-
 
 " Run PlugInstall if there are missing plugins
 autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
@@ -114,28 +125,10 @@ autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
 
 
 "plugin config files"
+execute "colorscheme iceberg"
 
-func! SourceConfigs(filename)
-  execute "silent source" . $HOME . "/.vim/config/" . a:filename
-endfunc
+let config_paths = globpath(&rtp, "**/config/*.vim", 0,1)
 
-"common"
-call SourceConfigs("gruvbox.vim")
-call SourceConfigs("camelcase.vim")
-call SourceConfigs("highlight.vim")
-call SourceConfigs("airline.vim")
-call SourceConfigs("tabular.vim")
-call SourceConfigs("nerd.vim")
-call SourceConfigs("nerd-git.vim")
-call SourceConfigs("nerd-visual.vim")
-call SourceConfigs("ctrlp.vim")
-call SourceConfigs("visual-multi.vim")
-call SourceConfigs("sneak.vim")
-
-
-"lsp and code"
-" call SourceConfigs("/code/ale.vim")
-" call SourceConfigs("/code/comp.vim")
-" call SourceConfigs("/code/lsp.vim")
-"
-
+for config in config_paths
+  execute "silent source" . config
+endfor

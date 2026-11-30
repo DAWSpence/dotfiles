@@ -26,8 +26,8 @@ set ruler
 set expandtab
 
 "list tabs and spaces"
-set list 
-set showbreak=↪\ 
+set list
+set showbreak=↪\
 set listchars=tab:→\ ,nbsp:␣,trail:•,extends:⟩,precedes:⟨
 
 
@@ -93,13 +93,6 @@ set scrolloff=100
 set signcolumn=yes
 
 
-"completeopts and tabstop"
-set completeopt=menu,noselect,popup
-
-"no included files for performance"
-set complete-=i
-
-
 set tabstop=4
 
 "no annoying bells"
@@ -112,9 +105,10 @@ set incsearch
 
 set ttimeout
 
-set timeoutlen=1000
-
 set ttimeoutlen=0
+
+
+set grepprg=grep\ -n
 
 
 "hidden buff"
@@ -157,8 +151,19 @@ set nospell
 
 
 "enable wildmode"
-set wildmenu 
-set wildmode=full,longest,list
+set wildmenu
+set wildmode=longest:full,full
+
+"completeopts and tabstop"
+set completeopt=menu,noselect
+
+"no included files for performance"
+set complete-=i
+
+
+if v:version >= 900
+  set wildoptions=tagfile,pum
+endif
 
 
 "dont backup files"
@@ -181,12 +186,15 @@ set nrformats=alpha,octal,hex
 set history=1024
 
 
+"set highlight search for text searching"
+set hlsearch
+
 
 
 "ignore compiled files"
 set wildignore=*.so,*.swp,*.pyc,*.pyo,*.exe,*.7z
 
-if has("win16") || has("win32") 
+if has("win16") || has("win32")
   set wildignore+=.git\*,.hg\*,.svn\*
   set renderoptions=type:directx
   set shellslash
@@ -203,10 +211,9 @@ try
     set undodir='./temp/undo'
     set undofile
 catch
+    let temppath = getenv('MYVIMRC')
+    exe "silent !mkdir " . temppath . "/temp/undo"
 
+    set undodir='./temp/undo'
+    set undofile
 endtry
-
-
-
-
-

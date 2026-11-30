@@ -15,69 +15,59 @@ nnoremap <silent> <C-k> <C-w><C-k>
 nnoremap <silent> <C-j> <C-w><C-j>
 
 "split windows"
-nnoremap <silent> <leader>wh :split<CR>
-nnoremap <silent> <leader>wv :vsplit<CR>
-nnoremap <silent> <leader>wq :quit!<CR>
-
-" increase or decrease window height/width, we aren't using keyboards without arrows
-map <silent> <C-Down> 2<C-w>-
-map <silent> <C-Up> 2<C-w>+
-map <silent> <C-Left> :vertical resize -5<CR>
-map <silent> <C-Right> :vertical resize +5<CR>
+nmap <silent> <leader>wh :split<CR>
+nmap <silent> <leader>wv :vsplit<CR>
+nmap <silent> <leader>wq :quit!<CR>
+nmap <silent> <leader>wo <C-w>o<CR>
+noremap ]w <C-w>r<CR>
+noremap [w <C-w>R<CR>
 
 
-map <Leader><Space> :let @/=''<CR>
+nmap <silent> <C-Down> :call Hsize(-1)<CR>
+nmap <silent> <C-Up> :call Hsize(1)<CR>
 
-nnoremap <Leader>gp gqap
-xnoremap <Leader>ga gqa
-
-
-nnoremap <Leader>r :%s///g<Left><Left>
-nnoremap <Leader>rc :%s///gc<Left><Left><Left>
-
-
-xnoremap <Leader>r :s///g<Left><Left>
-xnoremap <Leader>rc :s///gc<Left><Left><Left>
-
-nnoremap <silent> s* :let @/='\<'.expand('<cword>').'\>'<CR>cgn
-xnoremap <silent> s* "sy:let @/=@s<CR>cgn
-
-
-"copy last viz selection"
-vmap y ygv<Esc>
-
-
-"clear highlights after search"
-nnoremap <silent> <BS> :nohlsearch<CR>
-
-"recover from ctrl-u"
-inoremap <c-u> <c-g>u<c-u>
-inoremap <c-w> <c-g>u<c-w>
-
+nmap <silent> <C-Left> :call Vsize(-1)<CR>
+nmap <silent> <C-Right> :call Vsize(1)<CR>
+nmap <silent> <Leader>= <C-w>=<CR>
 
 
 "buffers"
 
-" close buffer
-nnoremap <silent> <leader>bd :bd<CR>
+"create buffer"
+function NameFile()
+  try
+    let l:i = input("Enter filename: ")
+    execute "silent badd " . i
+  catch
+  finally
+    execute "silent badd [No Name]"
+  endtry
+endfunction
 
-" kill buffer
-nnoremap <silent> <leader>bk :bd!<CR>
+
+
+nnoremap <silent> <leader>bn :call NameFile()<CR>
+
+" kill buffer"
+nnoremap <silent> <leader>bd :bd!<CR>
+
+"closs all buffers"
+command! BufCurOnly execute '%bdelete|edit#|bdelete#'
+
+nnoremap <silent> <leader>bD ::BufCurOnly<CR>
+
+"delete selected buffer"
+noremap <silent> <leader>bl :buffers<CR>:bdelete!<Space>
 
 " toggle buffer (switch between current and last buffer)
-nnoremap <silent> <leader>bb <C-^>
-
-" go to next buffer
-nnoremap <silent> <leader>bn :bn<CR>
-
-" go to previous buffer
-nnoremap <silent> <leader>bp :bp<CR>
+nnoremap <silent> <leader>bt <C-^>
 
 " list buffers
-nnoremap <silent> <leader>bl :ls<CR>
+nnoremap <silent> <leader>be :ls<CR>
 
 " list and select buffer
-nnoremap <silent> <leader>bs :ls<CR>:buffer<Space>
+nnoremap <silent> <leader>bf :buffers<CR>:buffer<Space>
+
 
 " horizontal split with new buffer
 nnoremap <silent> <leader>bh :new<CR>
@@ -85,10 +75,134 @@ nnoremap <silent> <leader>bh :new<CR>
 " vertical split with new buffer
 nnoremap <silent> <leader>bv :vnew<CR>
 
+"populate the quickfix buffers"
+noremap <silent> <leader>bx :call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:val)'), '{"bufnr":v:val}'))
+
+"create scratch buffers"
+noremap <silent> <leader>bcv :vnew<CR>
+noremap <silent> <leader>bch :new<CR>
+
+"create a named tab"
+function NameTab(option)
+
+  let l:i = input("Enter tabname: ")
+
+  if a:option == 1
+
+    execute "silent tabnew + " . i
+
+  elseif a:option == 2
+
+    execute "silent tabnew - " . i
+
+  else
+
+    execute "silent tabnew " . i
+
+  endif
+
+endfunction
+
+
+
+"open tab to the right and left"
+noremap <leader>tnl :tabnew +<CR>
+noremap <leader>tnh :tabnew -<CR>
+
+"allow window to be opened in new tab"
+noremap <leader>tnw <C-w>T<CR>
+noremap <leader>tnn :tabnew<CR>
+
+
+"delete tab to the right and left"
+noremap <leader>tdl :tabclose +<CR>
+noremap <leader>tdh :tabclose -<CR>
+noremap <leader>tdd :tabclose<CR>
+
+"list tabs"
+noremap <leader>tl :tabs<CR>
+
+
+"open term buffer"
+noremap <leader>trv :vertical terminal ++norestore<CR>
+noremap <leader>trh :terminal ++norestore<CR>
+
+
+"text formatting"
+nnoremap <Leader>gp gqap
+xnoremap <Leader>ga gqa
+
+
+"copy last viz selection"
+vmap y ygv<Esc>
+
+
+"clear highlights after search"
+nnoremap <silent> <BS> ::let @/=''<CR>
+
+"recover from ctrl-u"
+inoremap <c-u> <c-g>u<c-u>
+inoremap <c-w> <c-g>u<c-w>
+
+
+"tpope keybindings without bracketed"
+noremap <silent> [a :previous<CR>
+noremap <silent> ]a :next<CR>
+
+noremap <silent> [A :first<CR>
+noremap <silent> ]A :last<CR>
+
+noremap <silent> [b :bprevious<CR>
+noremap <silent> ]b :bnext<CR>
+
+noremap <silent> [B :bfirst<CR>
+noremap <silent> ]B :blast<CR>
+
+noremap <silent> [l :lprevious<CR>
+noremap <silent> ]l :lnext<CR>
+
+noremap <silent> [L :lfirst<CR>
+noremap <silent> ]L :llast<CR>
+
+noremap <silent> [<C-L> :lpfile<CR>
+noremap <silent> ]<C-L> :lnfile<CR>
+
+noremap <silent> [q :cprevious<CR>
+noremap <silent> ]q :cnext<CR>
+
+noremap <silent> [Q :cfirst<CR>
+noremap <silent> ]Q :clast<CR>
+
+noremap <silent> [<C-Q> :cpfile<CR>
+noremap <silent> ]<C-Q> :cnfile<CR>
+
+noremap <silent> [t :tabp<CR>
+noremap <silent> ]t :tabn<CR>
+noremap <silent> [T :tabfir<CR>
+noremap <silent> ]T :tabl<CR>
+
+noremap <silent> <S-h> :-tabm<CR>
+noremap <silent> <S-m> :+tabm<CR>
+
+
+
+noremap <silent> [<C-T> :ptprevious<CR>
+noremap <silent> ]<C-T> :ptnext<CR>
+
+noremap ]] <cmd>call search('[([{<]')<CR>
+noremap [[ <cmd>call search('[([{<]', 'b')<CR>
+
+
+
 "easy quit"
 nnoremap <silent> <leader>q :q!<CR>
+nnoremap <silent> <leader>Q :qa!<CR>
+noremap <silent> :w :w<CR>
 
-
-
-
-
+"open quick and location lists seperately"
+nnoremap <silent> <leader>xq :copen<CR>
+nnoremap <silent> <leader>xl :lopen<CR>
+nnoremap <silent> <leader>xj :jumps<CR>
+nnoremap <silent> <leader>xcj :clearjumps<CR>
+nnoremap <silent> <leader>xcq :call setqflist([])<CR>
+nnoremap <silent> <leader>xcl :call setloclist([])<CR>
