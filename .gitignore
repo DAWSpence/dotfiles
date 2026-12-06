@@ -9,4 +9,6 @@
 **/nvim/lua/custom/*
 **/.git/*
 **/dot_vim/plugged/*
+**/dot_vim/temp/*
+**/dot_vim/sessions/*
 **/dot_config/tmux/plugins/*
