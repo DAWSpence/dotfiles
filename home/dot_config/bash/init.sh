@@ -6,7 +6,7 @@ case $- in
 *) return ;;
 esac
 
-source $HOME/.config/env.sh
+source $HOME/.config/shell-common/env.sh
 
 #======================================================================
 #variables, options
@@ -64,6 +64,15 @@ if [ -x /usr/bin/dircolors ]; then
   alias egrep='egrep --color=auto'
 fi
 
+#======================================================================
+#custom sourcing 
+#======================================================================
+#external files
+
+for files in "$BASH_CONFIG_DIR/scripts/*"; do
+  source $files
+done
+
 
 
 #======================================================================
@@ -79,15 +88,3 @@ printf '\e[2 q'
 
 
 
-#======================================================================
-#custom sourcing 
-#======================================================================
-# #scripts
-
-source $BASH_CONFIG_DIR/scripts/functions.sh
-source $BASH_CONFIG_DIR/scripts/git-prompt.sh
-
-# #aliases
-source $BASH_CONFIG_DIR/aliases/system.sh
-source $BASH_CONFIG_DIR/aliases/docker.sh
-source $BASH_CONFIG_DIR/aliases/nvim.sh
