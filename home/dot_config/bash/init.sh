@@ -69,9 +69,9 @@ fi
 #======================================================================
 #external files
 
-for files in "$BASH_CONFIG_DIR/scripts/*"; do
-  source $files
-done
+# for files in "$BASH_CONFIG_DIR/scripts/*"; do
+#   source $files
+# done
 
 
 
@@ -80,8 +80,9 @@ done
 #======================================================================
 
 
-PROMPT_COMMAND='PS1_CMD1=$(__git_ps1 " (%s)")'
-PS1='\[\033[0;32m\]\u\[\033[00m\]@\[\033[0;36m\]\h\[\033[00m\]:\[\033[00m\]\w${PS1_CMD1} '
+# PROMPT_COMMAND='PS1_CMD1=$(__git_ps1 " (%s)")'
+# PS1='\[\033[0;32m\]\u\[\033[00m\]@\[\033[0;36m\]\h\[\033[00m\]:\[\033[00m\]\w${PS1_CMD1} '
+PS1='\[\033[0;32m\]\u\[\033[00m\]@\[\033[0;36m\]\h\[\033[00m\]:\[\033[00m\]\w '
 printf '\e[?12;25h'
 printf '\e[2 q'
 
