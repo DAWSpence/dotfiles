@@ -16,12 +16,13 @@ while read -r OPTION; do
 
   case "$OPTION" in
     "y") 
-      sh -c $HOME/.config/nix/install.sh
+      # . $HOME/.config/nix/install.sh
+      . $HOME/.config/setup.sh "full"
       break
     ;;
 
     "n") 
-      sh -c $HOME/.config/setup.sh
+      . $HOME/.config/setup.sh ""
       break
     ;;
 
