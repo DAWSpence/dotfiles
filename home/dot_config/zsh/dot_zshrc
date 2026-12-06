@@ -5,7 +5,7 @@
 #zmodload zsh/zprof
 
 #universal settings across shells
-source $HOME/.config/env.sh
+source $HOME/.config/shell-common/env.sh
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
@@ -140,7 +140,6 @@ bindkey '^R' fzf-history-widget
 #enable fzf completion
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-source $ZSH_CONFING_DIR/scripts/custom.zsh 2>/dev/null
 
 
 
