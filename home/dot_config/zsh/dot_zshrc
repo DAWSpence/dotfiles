@@ -4,6 +4,9 @@
 #potential plugins to use
 #zmodload zsh/zprof
 
+#universal settings across shells
+source $HOME/.config/env.sh
+
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
@@ -23,13 +26,7 @@ if [ -x /usr/bin/dircolors ]; then
   alias egrep='egrep --color=auto'
 fi
 
-#use for wsl
-# if [ -z $DISPLAY ]; then
-#   export DISPLAY="$(tail -1 /etc/resolv.conf | cut -d' ' -f2):0"
-# fi
 
-
-HISTSIZE=5000
 HISTFILE=$HOME/.zsh/.zhistory
 HISTDUP=erase
 SAVEHIST=$HISTSIZE
