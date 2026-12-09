@@ -27,7 +27,9 @@
         "jnoortheen.nix-ide",
         "malmaud.tmux",
         "romantomjak.go-template",
-        "usernamehw.errorlens"
+        "usernamehw.errorlens",
+        "xadillax.viml",
+        "sumneko.lua"
       ]
     }
   },
